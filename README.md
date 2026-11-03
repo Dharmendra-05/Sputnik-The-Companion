@@ -107,6 +107,8 @@ All schemas and contracts are strongly typed in [`src/types/sputnik.ts`](src/typ
 | `WalkwayEdge` | Campus edge (20 edges) | `from`, `to`, `distance` (meters), `pathType` |
 | `NavigationResponse` | Shortest-path route | `origin`, `destination`, `distance_meters`, `estimated_minutes`, `path_nodes`, `instructions`, `paved_percentage`, `shade_factor_percentage` |
 | `TurnInstruction` | Turn-by-turn routing step| `step`, `fromName`, `toName`, `instructionText`, `distanceMeters`, `estimatedMinutes`, `pathTypeNote` |
+| `HealthResponse` | Backend health telemetry | `status`, `model_ready`, `dataset_samples`, `corpus_passages`, `landmarks_count`, `model_type` |
+| `BackendStatus` | Microservice connection state | `isConnected`, `url`, `latencyMs`, `details`, `lastChecked`, `error` |
 
 ---
 
@@ -114,8 +116,9 @@ All schemas and contracts are strongly typed in [`src/types/sputnik.ts`](src/typ
 
 ```
 Sputnik-The-Companion/
-├── .env.example              # Environment variables template
+├── .env.example              # Environment variables template with live Render endpoint
 ├── .gitignore                # Git exclusions (build artifacts, node_modules, envs)
+├── .npmrc                    # NPM legacy peer dependencies configuration for Vercel builds
 ├── ARCHITECTURE.md           # Formal architectural specification and data flow
 ├── CHANGELOG.md              # Semantic Versioning release and change history
 ├── DESIGN.md                 # Design system specification (ink, hairline, typography)
@@ -123,31 +126,32 @@ Sputnik-The-Companion/
 ├── metadata.json             # Application capabilities metadata
 ├── package.json              # NPM dependencies and scripts
 ├── tsconfig.json             # Strict TypeScript compiler configuration
-├── vite.config.ts            # Vite bundler with Tailwind CSS v4 plugin
+├── vercel.json               # Vercel SPA routing and legacy-peer-deps build configuration
+├── vite.config.ts            # Vite bundler with Tailwind CSS v4 plugin & /api proxy
 ├── public/
 │   └── assets/               # Exported UI mockups and architectural documentation
 ├── design_handoff/           # Stitch-exported reference screens and HTML mockups
 └── src/
-    ├── App.tsx               # Root tab manager (Ask Sputnik vs Campus Walk Guide)
+    ├── App.tsx               # Root tab manager, backend health polling, and telemetry trigger
     ├── main.tsx              # React 19 bootstrap entrypoint
     ├── index.css             # Tailwind CSS v4 import and JetBrains Mono styles
     ├── assets/
     │   └── ASSET_MANIFEST.md # Asset slot documentation and backend integration guide
     ├── components/
-    │   ├── Header.tsx        # 56px utility header, 3-tab switcher, brand logo, telemetry trigger
+    │   ├── Header.tsx        # 56px utility header, 3-tab switcher, live FastAPI status indicator
     │   ├── ChatView.tsx      # Command query bar, model toggle, answer & fallback card
     │   ├── WalkGuideView.tsx # Landmark selectors, route metadata, turn-by-turn stepper
     │   ├── TopologyMapSVG.tsx# 160-acre interactive SVG canvas with active route pulses
     │   ├── FeedbackCorpusView.tsx # Community grounded corpus contribution & correction queue
-    │   └── SystemInitModal.tsx    # Diagnostic telemetry modal for zero-GPU TF-IDF mirror
+    │   └── SystemInitModal.tsx    # Live diagnostic telemetry & backend endpoint configuration
     ├── data/
     │   ├── campusGraphData.ts# 14 landmarks, 20 walkway edges, and Dijkstra solver
     │   ├── campusGraphData.test.ts # Algorithmic tests for pathfinding and nodes
     │   └── groundedCorpusMirror.ts # Verified institutional corpus & 5 intent themes
     ├── services/
-    │   └── sputnikApi.ts     # Offline statistical ML mirror & FastAPI proxy client
+    │   └── sputnikApi.ts     # Offline statistical ML mirror, health monitor & FastAPI proxy client
     └── types/
-        └── sputnik.ts        # TypeScript data contracts, feedback types, and API types
+        └── sputnik.ts        # TypeScript data contracts, health schemas, and API types
 ```
 
 ---
@@ -217,22 +221,24 @@ Sputnik is architected with dual-engine redundancy: it operates autonomously 100
 
 ## 🚀 Deploying to Vercel
 
-### Step 1: Deploy the Python Backend
-Deploy the `Sputnik` repository (`Dharmendra-05/Sputnik`) to a cloud host:
-* **Render.com** (Free Tier): Create a new Web Service from `Sputnik`. Render auto-detects `render.yaml` and deploys using `uvicorn api:app --host 0.0.0.0 --port $PORT`.
-* **Railway / Fly.io / Docker**: Use the preconfigured `Procfile` or `Dockerfile`.
-* Note the public HTTPS URL (e.g. `https://sputnik-backend-api.onrender.com`).
+### Step 1: Deploy or Connect the Python Backend
+The Sputnik Python backend microservice is already production-ready and can be deployed with 1 click using [`render.yaml`](../Sputnik/render.yaml), [`Procfile`](../Sputnik/Procfile), or [`Dockerfile`](../Sputnik/Dockerfile).
+
+* **Active Production Backend**: `https://sputnik-r2wc.onrender.com`
+* **Health Endpoint**: `https://sputnik-r2wc.onrender.com/api/health`
+* **Interactive OpenAPI Docs**: `https://sputnik-r2wc.onrender.com/docs`
 
 ### Step 2: Deploy the Companion Frontend to Vercel
 1. Import `Dharmendra-05/Sputnik-The-Companion` into [Vercel](https://vercel.com).
-2. Framework Preset: **Vite**.
-3. Under **Environment Variables**, add:
+2. Framework Preset: **Vite** *(auto-detected)*.
+3. Build & Install Settings: Pre-configured via [`vercel.json`](vercel.json) and [`.npmrc`](.npmrc) with `--legacy-peer-deps` for zero-configuration builds.
+4. Under **Environment Variables**, add:
    * **Key**: `VITE_SPUTNIK_API_URL`
-   * **Value**: `https://your-sputnik-api.onrender.com` (your deployed backend URL)
-4. Click **Deploy**.
+   * **Value**: `https://sputnik-r2wc.onrender.com` *(or your custom backend URL, without trailing slash)*
+5. Click **Deploy**.
 
 ### Step 3: Runtime In-App Connection Control
-At any time, you can click the **Engine Status** pill (`Local ML · 0 GPU` or `FastAPI Connected`) in the top navigation bar to open the **System Telemetry Modal**. You can inspect round-trip ping latency or paste a new Backend URL to connect on the fly without redeploying.
+At any time, you can click the **Engine Status** pill (`Local ML · 0 GPU` or `FastAPI Connected`) in the top navigation bar to open the **System Telemetry Modal**. You can inspect round-trip ping latency, verify loaded dataset passages, or paste a new Backend URL to connect on the fly without redeploying.
 
 ---
 
