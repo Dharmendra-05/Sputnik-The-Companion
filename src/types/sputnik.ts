@@ -132,3 +132,36 @@ export interface BackendStatus {
   error?: string;
 }
 
+// ==========================================
+// Authentication & User Persona Data Contracts
+// ==========================================
+
+export type UserRole = 'student' | 'faculty';
+
+export interface UserPersona {
+  id: string;
+  name: string;
+  role: UserRole;
+  identifier: string; // Roll number (e.g. 2023BCS-042) or Faculty code (e.g. FAC-CS-108)
+  email: string;      // e.g. aditya.bcs23@iiitm.ac.in
+  department: string;
+  hostelOrOffice: string;
+  programOrDesignation: string;
+}
+
+export interface AuthSession {
+  isAuthenticated: boolean;
+  user: UserPersona;
+  loginTimestamp: string;
+  token: string;
+}
+
+export interface ValidationResult {
+  isValid: boolean;
+  error?: string;
+}
+
+export interface MockAuthOptions {
+  latencyMs?: number;
+}
+
