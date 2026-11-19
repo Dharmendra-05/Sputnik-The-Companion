@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ActiveTab } from './Header';
 import { AuthSession } from '../types/sputnik';
+import { BrandMark } from './BrandMark';
 
 export interface MobileNavDrawerProps {
   isOpen: boolean;
@@ -149,23 +150,15 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
         {/* Top Header Bar */}
         <div className="h-[56px] px-4 border-b border-[#EBEBEB] flex items-center justify-between shrink-0 bg-white">
           <div className="flex items-center gap-2">
-            {/* Sputnik Satellite SVG Emblem */}
-            <div className="w-[20px] h-[20px] flex items-center justify-center text-[#171717]" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                <circle cx="12" cy="12" r="9.5" stroke="#171717" strokeWidth="2" strokeDasharray="8 6.92" strokeLinecap="round" />
-                <line x1="17.1" y1="6.9" x2="15.4" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-                <line x1="17.1" y1="17.1" x2="15.4" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-                <line x1="6.9" y1="17.1" x2="8.6" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-                <line x1="6.9" y1="6.9" x2="8.6" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-                <circle cx="12" cy="12" r="3.75" stroke="#171717" strokeWidth="1.5" fill="#FFFFFF" />
-                <circle cx="12" cy="12" r="1.5" fill="#171717" />
-              </svg>
+            {/* Sputnik satellite emblem */}
+            <div className="flex h-[20px] w-[20px] items-center justify-center text-[#171717]" aria-hidden="true">
+              <BrandMark size={20} />
             </div>
             <span className="font-semibold text-[16px] tracking-[-0.3px] text-[#171717]">
               Sputnik
             </span>
             <span className="text-[10px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded bg-[#F5F5F5] text-[#4D4D4D] border border-[#EBEBEB]">
-              IIITM
+              ABV-IIITM
             </span>
           </div>
 
@@ -328,7 +321,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                     System Initialization
                   </div>
                   <div className="text-[10px] font-mono text-[#888888] truncate">
-                    {isBackendConnected ? 'FastAPI Microservice · Online' : 'Corpus Metrics · Model Config'}
+                    {isBackendConnected ? 'Retrieval service · online' : 'Corpus metrics · model config'}
                   </div>
                 </div>
               </div>
@@ -339,20 +332,15 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           </section>
         </div>
 
-        {/* Bottom Drawer Footer: Monospace Security Notice & Safe Area */}
-        <div className="p-3 border-t border-[#EBEBEB] bg-[#FAFAFA] shrink-0 text-[10px] font-mono text-[#888888] space-y-1 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        {/* Bottom Drawer Footer: Session notice & safe area */}
+        <div className="shrink-0 space-y-1 border-t border-[#EBEBEB] bg-[#FAFAFA] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] font-mono text-[10px] text-[#888888]">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-              <span>CAS Verified Session</span>
+              <ShieldCheck className="w-3 h-3 shrink-0 text-emerald-600" />
+              <span>Session active</span>
             </span>
             <span>ABV-IIITM Gwalior</span>
           </div>
-          {userSession?.token && (
-            <div className="text-[9px] text-[#A1A1A1] truncate">
-              Token: {userSession.token}
-            </div>
-          )}
         </div>
       </aside>
     </div>

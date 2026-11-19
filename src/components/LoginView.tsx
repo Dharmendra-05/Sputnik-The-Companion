@@ -12,6 +12,9 @@ import {
 } from 'lucide-react';
 import { AuthSession } from '../types/sputnik';
 import { mockAuthenticate, STUDENT_PRESET, FACULTY_PRESET } from '../services/authService';
+import { BrandMark } from './BrandMark';
+
+const DEMO_PASSCODE = 'demo-access';
 
 export interface LoginViewProps {
   onLoginSuccess: (session: AuthSession) => void;
@@ -35,10 +38,10 @@ export const LoginView: React.FC<LoginViewProps> = ({
     setError(null);
     if (presetRole === 'student') {
       setIdentifier(STUDENT_PRESET.identifier);
-      setPasscode('iiitm2024');
+      setPasscode(DEMO_PASSCODE);
     } else {
       setIdentifier(FACULTY_PRESET.identifier);
-      setPasscode('iiitm2024');
+      setPasscode(DEMO_PASSCODE);
     }
   };
 
@@ -72,7 +75,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
     }
 
     if (!passcode) {
-      setError('Please enter your security passcode or CAS PIN.');
+      setError('Please enter your passcode.');
       return;
     }
 
@@ -95,34 +98,10 @@ export const LoginView: React.FC<LoginViewProps> = ({
       {/* Top Anchor: Institute Emblem & Portal Title */}
       <header className="flex flex-col items-center text-center max-w-md w-full mb-6 sm:mb-8">
         <div
-          className="w-12 h-12 rounded-[10px] bg-white border border-[#EBEBEB] flex items-center justify-center shadow-xs mb-3.5"
+          className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-[10px] border border-[#EBEBEB] bg-white text-[#171717] shadow-xs"
           aria-hidden="true"
         >
-          {/* Sputnik geometric satellite emblem */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="28"
-            height="28"
-            fill="none"
-            className="shrink-0"
-          >
-            <circle
-              cx="12"
-              cy="12"
-              r="9.5"
-              stroke="#171717"
-              strokeWidth="2"
-              strokeDasharray="8 6.92"
-              strokeLinecap="round"
-            />
-            <line x1="17.1" y1="6.9" x2="15.4" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <line x1="17.1" y1="17.1" x2="15.4" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <line x1="6.9" y1="17.1" x2="8.6" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <line x1="6.9" y1="6.9" x2="8.6" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <circle cx="12" cy="12" r="3.75" stroke="#171717" strokeWidth="1.5" fill="#FFFFFF" />
-            <circle cx="12" cy="12" r="1.5" fill="#171717" />
-          </svg>
+          <BrandMark size={28} />
         </div>
 
         <div className="flex items-center gap-2 mb-1.5 flex-wrap justify-center">
@@ -135,7 +114,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </div>
 
         <p className="text-[13px] text-[#4D4D4D] font-normal leading-relaxed">
-          Central Authentication Service (CAS) &amp; Deterministic ML Companion
+          Campus companion · grounded in verified institute records
         </p>
       </header>
 
@@ -185,9 +164,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <span className="w-1.5 h-1.5 rounded-full bg-[#171717] shrink-0" />
           <span>
             {role === 'student' ? (
-              <>Use Roll No (<span className="font-mono text-[#171717]">2023BCS-042</span>) or institute LDAP email.</>
+              <>Use your roll number (<span className="font-mono text-[#171717]">2023BCS-042</span>) or institute email.</>
             ) : (
-              <>Use Faculty Code (<span className="font-mono text-[#171717]">FAC-CS-108</span>) or official staff email.</>
+              <>Use your faculty code (<span className="font-mono text-[#171717]">FAC-CS-108</span>) or official staff email.</>
             )}
           </span>
         </div>
@@ -218,6 +197,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
               type="text"
               autoCapitalize="none"
               autoCorrect="off"
+              autoComplete="username"
               spellCheck={false}
               disabled={isAuthenticating}
               value={identifier}
@@ -238,20 +218,21 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 htmlFor="passcode-input"
                 className="text-[13px] font-medium text-[#171717]"
               >
-                Security Passcode / CAS PIN
+                Passcode
               </label>
               <span className="text-[11px] font-mono text-[#888888]">
-                Demo PIN: iiitm2024
+                Demo mode
               </span>
             </div>
             <div className="relative">
               <input
                 id="passcode-input"
                 type={showPasscode ? 'text' : 'password'}
+                autoComplete="current-password"
                 disabled={isAuthenticating}
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Enter password or demo PIN"
+                placeholder="Enter passcode"
                 className="w-full text-[16px] sm:text-[14px] leading-5 h-11 sm:h-10 pl-3.5 pr-10 bg-white border border-[#EBEBEB] rounded-[6px] text-[#171717] placeholder:text-[#888888] focus:outline-none focus:border-[#171717] focus:ring-1 focus:ring-[#171717] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               />
               <button
@@ -270,16 +251,17 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <button
             type="submit"
             disabled={isAuthenticating}
+            aria-busy={isAuthenticating}
             className="w-full h-11 sm:h-10 mt-2 bg-[#171717] hover:bg-[#333333] text-white text-[14px] font-medium rounded-[6px] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isAuthenticating ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                <span>Verifying with CAS...</span>
+                <span>Signing in...</span>
               </>
             ) : (
               <>
-                <span>Sign in to Sputnik Gateway</span>
+                <span>Continue to Sputnik</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </>
             )}
@@ -293,7 +275,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
           </div>
           <div className="relative flex justify-center text-[10.5px] font-mono uppercase tracking-[0.4px]">
             <span className="bg-white px-2.5 text-[#888888]">
-              Instant Demo Presets
+              Demo access · one-click fill
             </span>
           </div>
         </div>
@@ -367,14 +349,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
           </button>
         </div>
 
-        {/* Telemetry Security Footer */}
+        {/* Session security footer */}
         <div className="border-t border-[#EBEBEB] pt-4 mt-6 text-center">
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-[#888888] mb-1">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>ABV-IIITM Central Authentication Service (CAS v2.4)</span>
+            <span>Client-side demo session · ABV-IIITM Gwalior</span>
           </div>
-          <div className="text-[10.5px] font-mono text-[#888888] leading-tight">
-            Deterministic Ed25519 Token Gate · Local ML Sandbox · Zero Cloud GPU Leakage
+          <div className="mx-auto max-w-[300px] text-[10.5px] font-mono text-[#888888] leading-tight">
+            Credentials stay in this browser · No server-side account is created
           </div>
         </div>
       </main>

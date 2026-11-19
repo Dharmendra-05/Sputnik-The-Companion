@@ -20,32 +20,16 @@ import { CAMPUS_LANDMARKS, computeShortestPath } from '../data/campusGraphData';
 /**
  * Returns the effective base URL for the Sputnik backend API.
  * Priority:
- * 1. User runtime override in localStorage ('sputnik_backend_url')
- * 2. Build-time environment variable VITE_SPUTNIK_API_URL
- * 3. Default fallback (empty string for relative /api paths)
+ * 1. Build-time environment variable VITE_SPUTNIK_API_URL
+ * 2. Default fallback (empty string for relative /api paths)
+ *
+ * The backend URL is configuration, not a secret: Vite embeds it in the public
+ * bundle. Runtime endpoint overrides were intentionally removed from the UI.
  */
 export function getBackendBaseUrl(): string {
-  if (typeof window !== 'undefined') {
-    const custom = window.localStorage.getItem('sputnik_backend_url');
-    if (custom !== null && custom.trim() !== '') {
-      return custom.trim().replace(/\/+$/, '');
-    }
-  }
-  const envUrl = (import.meta.env.VITE_SPUTNIK_API_URL || '').trim();
+  const envObj = (typeof import.meta !== 'undefined' && (import.meta as any).env) || (typeof process !== 'undefined' && process.env) || {};
+  const envUrl = (envObj.VITE_SPUTNIK_API_URL || '').trim();
   return envUrl.replace(/\/+$/, '');
-}
-
-/**
- * Saves a user custom backend URL to localStorage (or clears it if null/empty).
- */
-export function setBackendBaseUrl(url: string | null): void {
-  if (typeof window !== 'undefined') {
-    if (url === null || url.trim() === '') {
-      window.localStorage.removeItem('sputnik_backend_url');
-    } else {
-      window.localStorage.setItem('sputnik_backend_url', url.trim().replace(/\/+$/, ''));
-    }
-  }
 }
 
 /**

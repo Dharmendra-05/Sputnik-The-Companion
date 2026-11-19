@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Check, X, RefreshCw, Server, Globe, ExternalLink } from 'lucide-react';
+import { Check, X, RefreshCw, Server } from 'lucide-react';
 import { BackendStatus } from '../types/sputnik';
-import { getBackendBaseUrl, setBackendBaseUrl } from '../services/sputnikApi';
+import { BrandMark } from './BrandMark';
 
 interface SystemInitModalProps {
   isOpen: boolean;
@@ -20,291 +20,206 @@ export const SystemInitModal: React.FC<SystemInitModalProps> = ({
 }) => {
   const [progress, setProgress] = useState(78);
   const [isReady, setIsReady] = useState(false);
-  const [customUrl, setCustomUrl] = useState('');
-  const [isTesting, setIsTesting] = useState(false);
-  const [saveSuccess, setSaveSuccess] = useState(false);
-
-  useEffect(() => {
-    if (isOpen) {
-      setCustomUrl(getBackendBaseUrl());
-    }
-  }, [isOpen]);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
 
     if (autoClose) {
-      // Simulate real boot sequence from 78% to 100%
-      const timer1 = setTimeout(() => {
-        setProgress(92);
-      }, 400);
-
-      const timer2 = setTimeout(() => {
+      // Simulate the real boot sequence from 78% to 100%.
+      const timer1 = window.setTimeout(() => setProgress(92), 400);
+      const timer2 = window.setTimeout(() => {
         setProgress(100);
         setIsReady(true);
       }, 900);
-
-      const timer3 = setTimeout(() => {
-        onClose();
-      }, 1400);
+      const timer3 = window.setTimeout(onClose, 1400);
 
       return () => {
-        clearTimeout(timer1);
-        clearTimeout(timer2);
-        clearTimeout(timer3);
+        window.clearTimeout(timer1);
+        window.clearTimeout(timer2);
+        window.clearTimeout(timer3);
       };
-    } else {
-      setProgress(100);
-      setIsReady(true);
     }
+
+    setProgress(100);
+    setIsReady(true);
+    return undefined;
   }, [isOpen, autoClose, onClose]);
 
-  const handleSaveAndTestUrl = async () => {
-    setIsTesting(true);
-    setSaveSuccess(false);
-    setBackendBaseUrl(customUrl);
-    if (onRefreshBackend) {
-      await onRefreshBackend();
-    }
-    setIsTesting(false);
-    setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2500);
-  };
-
-  const handleResetToEnv = async () => {
-    setIsTesting(true);
-    setBackendBaseUrl(null);
-    setCustomUrl(getBackendBaseUrl());
-    if (onRefreshBackend) {
-      await onRefreshBackend();
-    }
-    setIsTesting(false);
+  const handleRefresh = () => {
+    if (!onRefreshBackend) return;
+    setIsRefreshing(true);
+    onRefreshBackend();
+    window.setTimeout(() => setIsRefreshing(false), 700);
   };
 
   if (!isOpen) return null;
 
+  const details = backendStatus?.details;
+  const lastChecked = backendStatus?.lastChecked
+    ? backendStatus.lastChecked.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : null;
+
   return (
-    <div className="fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      {/* Centered System Initialization & Backend Telemetry Card */}
-      <div className="relative w-full max-w-[460px] my-8 bg-white rounded-[12px] border border-[#ebebeb] shadow-xl p-6 md:p-8 transition-all animate-in fade-in zoom-in-95 duration-200">
-        {/* Optional close button if user manually opened it */}
+    <div className="fixed inset-0 z-50 flex min-h-screen items-center justify-center overflow-y-auto overscroll-contain bg-[#171717]/40 p-3 py-4 backdrop-blur-xs sm:p-4 sm:py-8">
+      <div className="relative my-auto max-h-[calc(100vh-2rem)] w-full max-w-[460px] overflow-y-auto rounded-[12px] border border-[#ebebeb] bg-white p-5 shadow-xl transition-all animate-in fade-in zoom-in-95 duration-200 sm:p-6 md:p-8">
         {!autoClose && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-[#888888] hover:text-[#171717] p-1 rounded-md transition-colors"
+            className="absolute right-4 top-4 rounded-md p-1 text-[#888888] transition-colors hover:text-[#171717]"
             aria-label="Close telemetry modal"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         )}
 
-        {/* Top Emblem: 56x56px rounded square */}
-        <div className="flex justify-center mb-4">
-          <div className="w-13 h-13 rounded-[10px] bg-[#fafafa] border border-[#ebebeb] flex items-center justify-center shadow-2xs">
-            {/* Sputnik geometric satellite logo */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              width="26"
-              height="26"
-              fill="none"
-              className="text-[#171717]"
-            >
-              <circle
-                cx="12"
-                cy="12"
-                r="9.5"
-                stroke="#171717"
-                strokeWidth="2"
-                strokeDasharray="8 6.92"
-                strokeLinecap="round"
-              />
-              <line x1="17.1" y1="6.9" x2="15.4" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-              <line x1="17.1" y1="17.1" x2="15.4" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-              <line x1="6.9" y1="17.1" x2="8.6" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-              <line x1="6.9" y1="6.9" x2="8.6" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-              <circle cx="12" cy="12" r="3.75" stroke="#171717" strokeWidth="1.5" fill="#FFFFFF" />
-              <circle cx="12" cy="12" r="1.5" fill="#171717" />
-            </svg>
+        {/* Emblem */}
+        <div className="mb-4 flex justify-center">
+          <div className="flex h-13 w-13 items-center justify-center rounded-[10px] border border-[#ebebeb] bg-[#fafafa] text-[#171717] shadow-2xs">
+            <BrandMark size={26} />
           </div>
         </div>
 
-        {/* Identity Header & Monospace Institute Badge */}
-        <div className="text-center mb-1">
+        {/* Identity */}
+        <div className="mb-1 text-center">
           <div className="inline-flex items-center justify-center gap-2">
-            <h1 className="text-[19px] font-semibold tracking-[-0.03em] text-[#171717] leading-tight">
+            <h2 className="text-[19px] font-semibold leading-tight tracking-[-0.03em] text-[#171717]">
               Sputnik
-            </h1>
-            <span className="font-mono text-[11px] font-medium tracking-tight text-[#4D4D4D] bg-[#F5F5F5] border border-[#ebebeb] px-2 py-0.5 rounded-[4px] uppercase">
+            </h2>
+            <span className="rounded-[4px] border border-[#ebebeb] bg-[#F5F5F5] px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-tight text-[#4D4D4D]">
               ABV-IIITM GWALIOR
             </span>
           </div>
         </div>
 
-        {/* Subtitle */}
-        <p className="text-[12px] text-[#888888] text-center tracking-[-0.01em] mb-4">
-          Classical ML Intent Router &amp; Campus Navigation Engine
+        <p className="mb-4 text-center text-[12px] tracking-[-0.01em] text-[#888888]">
+          Classical ML intent router &amp; campus navigation engine
         </p>
 
-        {/* Minimalist Progress Bar (4px height, 100px pill radius) */}
+        {/* Progress */}
         <div className="mb-4">
-          <div className="w-full h-1 bg-[#ebebeb] rounded-full overflow-hidden">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-[#ebebeb]">
             <div
-              className="h-full bg-[#171717] rounded-full transition-all duration-300 ease-out"
+              className="h-full rounded-full bg-[#171717] transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
-        {/* Telemetry Boot Checklist Box */}
-        <div className="bg-[#fafafa] border border-[#ebebeb] rounded-[8px] p-3 mb-4 font-mono text-[11.5px] space-y-2">
-          {/* Row 1: Verified Passages Indexed */}
+        {/* Boot checklist */}
+        <div className="mb-4 space-y-2 rounded-[8px] border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-[11.5px]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-[#d1fae5] text-[#047857] shrink-0">
-              <Check className="w-2.5 h-2.5 stroke-[3]" />
+            <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-[#d1fae5] text-[#047857]">
+              <Check className="h-2.5 w-2.5 stroke-[3]" />
             </span>
-            <span className="text-[#171717] tracking-tight truncate">
-              Indexed 1,780 verified iiitm.ac.in passages
+            <span className="truncate tracking-tight text-[#171717]">
+              Indexed {details?.corpus_passages?.toLocaleString() ?? '1,780'} verified campus passages
             </span>
           </div>
 
-          {/* Row 2: Loaded Intent Router */}
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-[#d1fae5] text-[#047857] shrink-0">
-              <Check className="w-2.5 h-2.5 stroke-[3]" />
+            <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-[#d1fae5] text-[#047857]">
+              <Check className="h-2.5 w-2.5 stroke-[3]" />
             </span>
-            <span className="text-[#171717] tracking-tight truncate">
-              Loaded 5-class Intent Router (LogReg · 8ms)
+            <span className="truncate tracking-tight text-[#171717]">
+              5-class intent router ready
             </span>
           </div>
 
-          {/* Row 3: Mounting Graph */}
           <div className="flex items-center gap-2">
             {isReady ? (
-              <span className="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-[#d1fae5] text-[#047857] shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
+              <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-[#d1fae5] text-[#047857]">
+                <Check className="h-2.5 w-2.5 stroke-[3]" />
               </span>
             ) : (
-              <span className="inline-flex items-center justify-center w-4 h-4 shrink-0">
-                <span className="w-2 h-2 rounded-full bg-[#171717] animate-pulse" />
+              <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#171717]" />
               </span>
             )}
-            <span className="text-[#171717] tracking-tight truncate">
-              {isReady
-                ? 'Mounted 14-vertex Dijkstra campus graph'
-                : 'Mounting 14-vertex Dijkstra campus graph...'}
+            <span className="truncate tracking-tight text-[#171717]">
+              {isReady ? 'Campus graph mounted' : 'Mounting campus graph...'}
             </span>
           </div>
         </div>
 
-        {/* Dedicated Backend Telemetry & Vercel Connection Section */}
+        {/* Service status — intentionally no endpoint or credential disclosure */}
         {!autoClose && (
-          <div className="mb-4 bg-[#FAFAFA] border border-[#EBEBEB] rounded-[8px] p-3 text-left">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#EBEBEB]">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#171717] uppercase tracking-wider">
-                <Server className="w-3.5 h-3.5 text-[#171717]" />
-                <span>FastAPI Backend Microservice</span>
+          <div className="mb-4 rounded-[8px] border border-[#EBEBEB] bg-[#FAFAFA] p-3 text-left">
+            <div className="mb-2 flex items-center justify-between border-b border-[#EBEBEB] pb-2">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#171717]">
+                <Server className="h-3.5 w-3.5 text-[#171717]" />
+                <span>Retrieval service</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span
-                  className={`w-2 h-2 rounded-full ${
-                    backendStatus?.isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                  className={`h-2 w-2 rounded-full ${
+                    backendStatus?.isConnected ? 'animate-pulse bg-emerald-500' : 'bg-amber-500'
                   }`}
                 />
                 <span className="font-mono text-[10.5px] font-medium text-[#4D4D4D]">
-                  {backendStatus?.isConnected ? 'ONLINE' : 'FALLBACK'}
+                  {backendStatus?.isConnected ? 'ONLINE' : 'LOCAL MIRROR'}
                 </span>
                 {onRefreshBackend && (
                   <button
-                    onClick={onRefreshBackend}
-                    disabled={isTesting}
+                    onClick={handleRefresh}
                     title="Refresh health check"
-                    className="p-1 text-[#888888] hover:text-[#171717] rounded cursor-pointer transition-colors"
+                    aria-label="Refresh service health check"
+                    className="rounded p-1 text-[#888888] transition-colors hover:text-[#171717]"
                   >
-                    <RefreshCw className={`w-3 h-3 ${isTesting ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Connection Details */}
-            <div className="font-mono text-[11px] text-[#666666] space-y-1 mb-2.5">
-              <div className="flex justify-between">
-                <span>Active Target:</span>
-                <span className="text-[#171717] truncate max-w-[220px]" title={backendStatus?.url || 'Relative (/api)'}>
-                  {backendStatus?.url || 'Relative (/api)'}
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2 font-mono text-[11px]">
+              <div>
+                <span className="block text-[9.5px] uppercase tracking-[0.3px] text-[#888888]">Latency</span>
+                <span className={backendStatus?.isConnected ? 'font-medium text-emerald-600' : 'text-[#171717]'}>
+                  {backendStatus?.latencyMs != null ? `${backendStatus.latencyMs} ms` : '—'}
                 </span>
               </div>
-              {backendStatus?.isConnected ? (
-                <>
-                  <div className="flex justify-between">
-                    <span>Round-trip Latency:</span>
-                    <span className="text-emerald-600 font-medium">{backendStatus.latencyMs} ms</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Model State:</span>
-                    <span className="text-[#171717]">Dual Classical ML (Online)</span>
-                  </div>
-                </>
-              ) : (
-                <div className="text-[10.5px] text-[#888888] leading-tight">
-                  Running client-side deterministic mirror. Set public backend URL below to connect.
+              <div>
+                <span className="block text-[9.5px] uppercase tracking-[0.3px] text-[#888888]">Corpus</span>
+                <span className="text-[#171717]">
+                  {details?.corpus_passages?.toLocaleString() ?? '1,780'} passages
+                </span>
+              </div>
+              <div className="col-span-2">
+                <span className="block text-[9.5px] uppercase tracking-[0.3px] text-[#888888]">Classifier</span>
+                <span className="block text-[#171717] leading-[16px]" title={details?.model_type}>
+                  {details?.model_type ?? 'Client-side deterministic mirror'}
+                </span>
+              </div>
+              {lastChecked && (
+                <div className="col-span-2 flex items-center justify-between border-t border-[#EBEBEB] pt-1.5 text-[10px] text-[#888888]">
+                  <span>Last health check</span>
+                  <span>{lastChecked}</span>
                 </div>
               )}
             </div>
 
-            {/* Configurable Backend URL Input */}
-            <div className="pt-2 border-t border-[#EBEBEB] space-y-2">
-              <label className="block font-mono text-[10px] uppercase tracking-wider text-[#888888]">
-                Backend Endpoint URL (Vercel / Cloud / Local):
-              </label>
-              <div className="flex gap-1.5">
-                <input
-                  type="text"
-                  value={customUrl}
-                  onChange={(e) => setCustomUrl(e.target.value)}
-                  placeholder="https://sputnik-api.onrender.com or http://localhost:8000"
-                  className="flex-1 px-2.5 py-1 text-[11.5px] font-mono bg-white border border-[#EBEBEB] rounded focus:outline-none focus:border-[#171717] text-[#171717]"
-                />
-                <button
-                  onClick={handleSaveAndTestUrl}
-                  disabled={isTesting}
-                  className="px-2.5 py-1 text-[11px] font-medium bg-[#171717] text-white rounded hover:bg-[#333333] transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
-                >
-                  {isTesting ? 'Testing...' : 'Connect'}
-                </button>
-              </div>
-
-              <div className="flex items-center justify-between font-mono text-[10px] text-[#888888] pt-0.5">
-                {saveSuccess ? (
-                  <span className="text-emerald-600 font-medium">✓ Endpoint saved &amp; pinged!</span>
-                ) : (
-                  <span>Stored in browser memory</span>
-                )}
-                <button
-                  onClick={handleResetToEnv}
-                  className="hover:text-[#171717] underline cursor-pointer"
-                >
-                  Reset to default
-                </button>
-              </div>
-            </div>
+            {!backendStatus?.isConnected && (
+              <p className="mt-2.5 border-t border-[#EBEBEB] pt-2 text-[10.5px] leading-[16px] text-[#888888]">
+                Running the client-side deterministic mirror. Queries stay in this browser while the remote
+                service is unreachable.
+              </p>
+            )}
           </div>
         )}
 
-        {/* Bottom Telemetry Footer Row */}
-        <div className="flex items-center justify-between font-mono text-[10.5px] uppercase text-[#888888] tracking-wider pt-1 border-t border-[#ebebeb]">
-          <span className="tracking-[0.05em]">ZERO-GPU · DETERMINISTIC ENGINE</span>
+        {/* Footer */}
+        <div className="flex items-center justify-between border-t border-[#ebebeb] pt-1 font-mono text-[10.5px] uppercase tracking-wider text-[#888888]">
+          <span className="tracking-[0.05em]">Zero-GPU · Deterministic engine</span>
           <span className="font-medium text-[#171717]">{progress}%</span>
         </div>
 
-        {/* Action Button if manually inspected */}
         {!autoClose && (
           <button
             onClick={onClose}
-            className="w-full mt-4 py-2 px-3 text-xs font-semibold bg-[#171717] text-white rounded-md hover:bg-[#2E2E2E] transition-colors cursor-pointer"
+            className="mt-4 w-full rounded-md bg-[#171717] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2E2E2E]"
           >
-            Continue to Application →
+            Continue to application →
           </button>
         )}
       </div>
@@ -312,3 +227,4 @@ export const SystemInitModal: React.FC<SystemInitModalProps> = ({
   );
 };
 
+export default SystemInitModal;

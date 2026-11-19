@@ -73,7 +73,7 @@ export const FeedbackCorpusView: React.FC = () => {
       };
 
       setQueue([newEntry, ...queue]);
-      setSubmittedStatus('✓ Queued for Ingestion');
+      setSubmittedStatus('✓ Added to session queue');
       setQueryText('');
       setExplanationText('');
       setReferenceUrl('');
@@ -86,27 +86,14 @@ export const FeedbackCorpusView: React.FC = () => {
 
   return (
     <div className="w-full max-w-[768px] mx-auto px-4 pt-8 pb-20 flex flex-col gap-5">
-      {/* Section 2: External Google Docs Sync Banner */}
-      <section className="bg-white border border-[#EBEBEB] rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
-        <div className="flex flex-col min-w-0">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-[#888888] font-medium block mb-1">
-            CORPUS EXPANSION &amp; FEEDBACK LOG
-          </span>
-          <p className="text-[14px] text-[#4D4D4D] leading-normal">
-            Help improve Sputnik&apos;s 1,780-passage dataset and campus grassroot coverage (mess menus, hostel rules, walking routes).
-          </p>
-        </div>
-        <div className="shrink-0">
-          <a
-            href="https://docs.google.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 bg-[#FAFAFA] hover:bg-[#F5F5F5] border border-[#A1A1A1] text-[#171717] text-[13px] font-medium px-3.5 py-2 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-xs"
-          >
-            <span>Open Shared Google Doc</span>
-            <span className="text-[11px] font-mono">↗</span>
-          </a>
-        </div>
+      {/* Section 2: Corpus expansion intro */}
+      <section className="bg-white border border-[#EBEBEB] rounded-lg p-4 shadow-xs">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#888888] font-medium block mb-1">
+          CORPUS EXPANSION &amp; FEEDBACK LOG
+        </span>
+        <p className="text-[14px] text-[#4D4D4D] leading-normal">
+          Help improve Sputnik&apos;s 1,780-passage dataset and campus grassroot coverage (mess menus, hostel rules, walking routes).
+        </p>
       </section>
 
       {/* Section 3: Main Structured Feedback Card */}
@@ -278,9 +265,9 @@ export const FeedbackCorpusView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedDomain('Academics & Curriculum')}
-                className={`text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   selectedDomain === 'Academics & Curriculum'
-                    ? 'bg-[#E0F2FE] text-[#0369A1] font-semibold border-2 border-[#0369A1] shadow-xs flex items-center gap-1.5'
+                    ? 'bg-[#E0F2FE] text-[#0369A1] font-semibold border border-[#0369A1] ring-2 ring-inset ring-[#0369A1] shadow-xs'
                     : 'bg-[#E0F2FE] text-[#0369A1] font-medium border border-[#BAE6FD] hover:opacity-80'
                 }`}
               >
@@ -292,9 +279,9 @@ export const FeedbackCorpusView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedDomain('Administration & Governance')}
-                className={`text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   selectedDomain === 'Administration & Governance'
-                    ? 'bg-[#E0E7FF] text-[#4338CA] font-semibold border-2 border-[#4338CA] shadow-xs flex items-center gap-1.5'
+                    ? 'bg-[#E0E7FF] text-[#4338CA] font-semibold border border-[#4338CA] ring-2 ring-inset ring-[#4338CA] shadow-xs'
                     : 'bg-[#E0E7FF] text-[#4338CA] font-medium border border-[#C7D2FE] hover:opacity-80'
                 }`}
               >
@@ -306,9 +293,9 @@ export const FeedbackCorpusView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedDomain('Admissions & Careers')}
-                className={`text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   selectedDomain === 'Admissions & Careers'
-                    ? 'bg-[#FEF3C7] text-[#B45309] font-semibold border-2 border-[#B45309] shadow-xs flex items-center gap-1.5'
+                    ? 'bg-[#FEF3C7] text-[#B45309] font-semibold border border-[#B45309] ring-2 ring-inset ring-[#B45309] shadow-xs'
                     : 'bg-[#FEF3C7] text-[#B45309] font-medium border border-[#FDE68A] hover:opacity-80'
                 }`}
               >
@@ -320,9 +307,9 @@ export const FeedbackCorpusView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedDomain('Campus Facilities & Hostels')}
-                className={`text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   selectedDomain === 'Campus Facilities & Hostels'
-                    ? 'bg-[#D1FAE5] text-[#047857] font-semibold border-2 border-[#047857] shadow-xs flex items-center gap-1.5'
+                    ? 'bg-[#D1FAE5] text-[#047857] font-semibold border border-[#047857] ring-2 ring-inset ring-[#047857] shadow-xs'
                     : 'bg-[#D1FAE5] text-[#047857] font-medium border border-[#A7F3D0] hover:opacity-80'
                 }`}
               >
@@ -334,9 +321,9 @@ export const FeedbackCorpusView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedDomain('Events & Notices')}
-                className={`text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   selectedDomain === 'Events & Notices'
-                    ? 'bg-[#FFE4E6] text-[#BE123C] font-semibold border-2 border-[#BE123C] shadow-xs flex items-center gap-1.5'
+                    ? 'bg-[#FFE4E6] text-[#BE123C] font-semibold border border-[#BE123C] ring-2 ring-inset ring-[#BE123C] shadow-xs'
                     : 'bg-[#FFE4E6] text-[#BE123C] font-medium border border-[#FECDD3] hover:opacity-80'
                 }`}
               >
@@ -362,8 +349,8 @@ export const FeedbackCorpusView: React.FC = () => {
                   type="text"
                   value={queryText}
                   onChange={(e) => setQueryText(e.target.value)}
-                  placeholder="e.g., What are the late night canteen timings near BH-1?"
-                  className="h-10 px-3 w-full bg-white border border-[#EBEBEB] rounded-md text-sm text-[#171717] focus:outline-hidden focus:border-[#171717] focus:ring-1 focus:ring-[#171717] transition-all placeholder:text-[#999999]"
+                  placeholder="e.g., What are the mess timings?"
+                  className="h-10 px-3 w-full bg-white border border-[#EBEBEB] rounded-md text-[16px] sm:text-sm text-[#171717] focus:outline-hidden focus:border-[#171717] focus:ring-1 focus:ring-[#171717] transition-all placeholder:text-[#999999]"
                 />
               </div>
 
@@ -377,15 +364,15 @@ export const FeedbackCorpusView: React.FC = () => {
                   rows={4}
                   value={explanationText}
                   onChange={(e) => setExplanationText(e.target.value)}
-                  placeholder="Explain the issue with the current output or provide the exact factual update so we can add it to cleaned_corpus.json..."
-                  className="h-[110px] p-3 w-full bg-white border border-[#A1A1A1] rounded-md text-sm text-[#171717] font-sans focus:outline-hidden focus:border-[#171717] focus:ring-1 focus:ring-[#171717] resize-none transition-all placeholder:text-[#999999]"
+                  placeholder="Explain the issue or provide the exact factual update..."
+                  className="h-[110px] p-3 w-full bg-white border border-[#A1A1A1] rounded-md text-[16px] sm:text-sm text-[#171717] font-sans focus:outline-hidden focus:border-[#171717] focus:ring-1 focus:ring-[#171717] resize-none transition-all placeholder:text-[#999999]"
                 />
               </div>
 
               {/* Input 3 */}
               <div>
                 <label className="text-xs font-medium text-[#4D4D4D] block mb-1.5" htmlFor="reference-url-input">
-                  Reference Official Link or Google Doc URL (Optional)
+                  Reference Official Link or Source URL (Optional)
                 </label>
                 <input
                   id="reference-url-input"
@@ -393,7 +380,7 @@ export const FeedbackCorpusView: React.FC = () => {
                   value={referenceUrl}
                   onChange={(e) => setReferenceUrl(e.target.value)}
                   placeholder="https://www.iiitm.ac.in/..."
-                  className="h-10 px-3 w-full bg-white border border-[#EBEBEB] rounded-md text-xs font-mono text-[#171717] focus:outline-hidden focus:border-[#171717] focus:ring-1 focus:ring-[#171717] transition-all placeholder:text-[#999999]"
+                  className="h-10 px-3 w-full bg-white border border-[#EBEBEB] rounded-md text-[16px] sm:text-xs font-mono text-[#171717] focus:outline-hidden focus:border-[#171717] focus:ring-1 focus:ring-[#171717] transition-all placeholder:text-[#999999]"
                 />
               </div>
             </div>
@@ -403,35 +390,35 @@ export const FeedbackCorpusView: React.FC = () => {
           <div className="border-t border-[#EBEBEB] pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-mono text-[#888888] tracking-tight">
-                Appends to training triage queue &amp; Google Docs log
+                Queued in this browser session
               </span>
             </div>
-            <div className="flex items-center gap-3 self-end sm:self-auto">
+            <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={handleCopyFormattedEntry}
-                className="bg-white hover:bg-[#FAFAFA] border border-[#EBEBEB] text-[#171717] text-xs font-medium px-3.5 py-2 rounded-md transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer"
+                className="flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[#EBEBEB] bg-white px-3.5 py-2 text-xs font-medium text-[#171717] shadow-2xs transition-colors hover:bg-[#FAFAFA] sm:min-h-0 sm:w-auto"
               >
                 {copied ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-emerald-600">Copied to Clipboard!</span>
+                    <span className="text-emerald-600">Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Formatted Entry for Google Doc</span>
+                    <span>Copy entry</span>
                   </>
                 )}
               </button>
 
               <button
                 type="submit"
-                className={`text-white text-xs font-medium px-4 py-2 rounded-md shadow-xs transition-colors cursor-pointer ${
+                className={`min-h-[42px] w-full whitespace-nowrap rounded-md px-4 py-2 text-xs font-medium text-white shadow-xs transition-colors sm:min-h-0 sm:w-auto ${
                   submittedStatus ? 'bg-[#047857]' : 'bg-[#171717] hover:bg-[#262626]'
                 }`}
               >
-                {submittedStatus || 'Submit Feedback →'}
+                {submittedStatus || 'Submit feedback'}
               </button>
             </div>
           </div>
@@ -440,12 +427,13 @@ export const FeedbackCorpusView: React.FC = () => {
 
       {/* Section 4: Live Community Triage Queue */}
       <section className="bg-white border border-[#EBEBEB] rounded-lg p-5 shadow-xs flex flex-col gap-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
           <span className="text-[11px] font-mono uppercase tracking-wider text-[#888888] font-semibold">
-            RECENT COMMUNITY CONTRIBUTIONS &amp; TRIAGE LOG ({queue.length})
+            <span className="sm:hidden">TRIAGE LOG ({queue.length})</span>
+            <span className="hidden sm:inline">RECENT CONTRIBUTIONS &amp; TRIAGE LOG ({queue.length})</span>
           </span>
-          <span className="text-[11px] font-mono text-[#047857] bg-[#D1FAE5] px-2 py-0.5 rounded border border-[#A7F3D0]">
-            Sync Engine: Active
+          <span className="shrink-0 whitespace-nowrap rounded border border-[#EBEBEB] bg-[#F5F5F5] px-2 py-0.5 font-mono text-[11px] text-[#4D4D4D]">
+            Session queue
           </span>
         </div>
 
@@ -455,19 +443,20 @@ export const FeedbackCorpusView: React.FC = () => {
               key={item.id}
               className="p-3 bg-[#FAFAFA] border border-[#EBEBEB] rounded-md text-xs space-y-1.5"
             >
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono font-semibold text-[#171717]">{item.id}</span>
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-[#EBEBEB] text-[#4D4D4D]">
-                    {item.feedbackType.replace('_', ' ')}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-[#171717]">{item.id}</span>
+                <span className="font-mono text-[10.5px] text-[#888888]">{item.timestamp}</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-[#EBEBEB] text-[#4D4D4D]">
+                  {item.feedbackType.replace('_', ' ')}
+                </span>
+                {item.domain && (
+                  <span className="text-[11px] px-2 py-0.5 rounded bg-white border border-[#EBEBEB] text-[#0369A1]">
+                    {item.domain}
                   </span>
-                  {item.domain && (
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-white border border-[#EBEBEB] text-[#0369A1]">
-                      {item.domain}
-                    </span>
-                  )}
-                </div>
-                <span className="font-mono text-[11px] text-[#888888]">{item.timestamp}</span>
+                )}
               </div>
 
               <div className="font-medium text-[#171717]">Q: {item.query}</div>
@@ -479,10 +468,11 @@ export const FeedbackCorpusView: React.FC = () => {
                     href={item.referenceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-[11px] text-[#0070F3] hover:underline inline-flex items-center gap-1"
+                    className="inline-flex max-w-full items-center gap-1 break-all font-mono text-[11px] text-[#0070F3] hover:underline"
+                    title={item.referenceUrl}
                   >
-                    <span>{item.referenceUrl}</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <span className="truncate">{item.referenceUrl}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
                   </a>
                 </div>
               )}

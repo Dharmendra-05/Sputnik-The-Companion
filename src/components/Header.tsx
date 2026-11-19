@@ -1,6 +1,7 @@
 import React from 'react';
 import { Menu } from 'lucide-react';
 import { AuthSession } from '../types/sputnik';
+import { BrandMark } from './BrandMark';
 
 export type ActiveTab = 'chat' | 'navigation' | 'feedback';
 
@@ -39,34 +40,10 @@ export const Header: React.FC<HeaderProps> = ({
       <div
         className="flex items-center gap-2 sm:gap-2.5 shrink-0 cursor-pointer select-none"
         onClick={onOpenSystemInit}
-        title="Click to view System Initialization Telemetry"
+        title="View system status and telemetry"
       >
-        <div className="w-[22px] h-[22px] flex items-center justify-center text-[#171717] shrink-0" aria-hidden="true">
-          {/* Sputnik geometric satellite icon from master design specification */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            className="shrink-0"
-          >
-            <circle
-              cx="12"
-              cy="12"
-              r="9.5"
-              stroke="#171717"
-              strokeWidth="2"
-              strokeDasharray="8 6.92"
-              strokeLinecap="round"
-            />
-            <line x1="17.1" y1="6.9" x2="15.4" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <line x1="17.1" y1="17.1" x2="15.4" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <line x1="6.9" y1="17.1" x2="8.6" y2="15.4" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <line x1="6.9" y1="6.9" x2="8.6" y2="8.6" stroke="#171717" strokeWidth="1.75" strokeLinecap="round" />
-            <circle cx="12" cy="12" r="3.75" stroke="#171717" strokeWidth="1.5" fill="#FFFFFF" />
-            <circle cx="12" cy="12" r="1.5" fill="#171717" />
-          </svg>
+        <div className="flex shrink-0 items-center gap-2 text-[#171717] sm:gap-2.5" aria-hidden="true">
+          <BrandMark size={22} />
         </div>
 
         <span className="font-semibold text-[16px] sm:text-[17px] tracking-[-0.4px] text-[#171717] shrink-0">
@@ -75,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.2px] uppercase px-1.5 sm:px-2 py-0.5 rounded bg-[#F5F5F5] text-[#4D4D4D] border border-[#EBEBEB] font-medium shrink-0">
           <span className="hidden sm:inline">ABV-IIITM GWALIOR</span>
-          <span className="sm:hidden">IIITM</span>
+          <span className="sm:hidden">ABV-IIITM</span>
         </span>
       </div>
 
@@ -121,11 +98,11 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Engine status indicator */}
         <div
           onClick={onOpenSystemInit}
-          className="flex items-center gap-1.5 text-[11px] font-mono text-[#888888] px-2 py-0.5 bg-[#FAFAFA] hover:bg-[#F5F5F5] rounded border border-[#EBEBEB] cursor-pointer transition-colors shrink-0"
+          className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded border border-[#EBEBEB] bg-[#FAFAFA] px-2 py-0.5 font-mono text-[11px] text-[#888888] transition-colors hover:bg-[#F5F5F5]"
           title={
             isBackendConnected
-              ? 'FastAPI Microservice Online · Click to view backend telemetry & endpoints'
-              : 'Deterministic Local ML Engine · Click to connect to FastAPI microservice'
+              ? 'Retrieval service online · view system status'
+              : 'Local deterministic engine · view system status'
           }
         >
           <span
