@@ -160,6 +160,38 @@ export const GROUNDED_DOCS: GroundedDoc[] = [
     text: 'Under Senate academic rules, a minimum of 75% attendance in lectures and laboratory sessions is mandatory to appear for End-Semester Examinations. The institute enforces a 10-point relative grading scale where Grade Point Average (SGPA/CGPA) is computed based on credit-weighted numerical scores. Make-up exams are granted only upon certified medical contingency validated by the Chief Medical Officer.',
     keywords: ['attendance', '75%', 'grading', 'cgpa', 'sgpa', 'senate', 'exams', 'midsem', 'endsem', 'backlog'],
   },
+  {
+    doc_id: 'doc_fac_joydip_dhar',
+    category: 'Academics & Curriculum',
+    url: 'https://www.iiitm.ac.in/staff',
+    title: 'Prof. Joydip Dhar - Faculty Profile (Engineering Sciences)',
+    text: 'Prof. Joydip Dhar is a Professor in the Department of Engineering Sciences at ABV-IIITM Gwalior. His research specialization includes Industrial Mathematics, Mathematical Modelling and Simulation in Environmental, Ecological, and Epidemiological Systems, Nonlinear Dynamics, and Financial Mathematics. He previously served as Dean of Academic Affairs (DoAA).',
+    keywords: ['joydip', 'dhar', 'joydip dhar', 'prof joydip dhar', 'mathematics', 'engineering sciences', 'doaa', 'faculty', 'professor'],
+  },
+  {
+    doc_id: 'doc_fac_yashwant_singh_patel',
+    category: 'Academics & Curriculum',
+    url: 'https://www.iiitm.ac.in/staff',
+    title: 'Dr. Yashwant Singh Patel - Faculty Profile (Engineering Sciences)',
+    text: 'Dr. Yashwant Singh Patel is an Assistant Professor in the Department of Engineering Sciences at ABV-IIITM Gwalior since June 2025. He received his Ph.D. from IIT Patna in 2021. His research areas include Cloud-Edge Systems, Serverless Computing, Energy-Efficient Computing, Time-Series Analysis and Forecasting, and Distributed Algorithms.',
+    keywords: ['yashwant', 'singh', 'patel', 'yashwant singh patel', 'dr yashwant singh patel', 'cloud', 'edge', 'serverless', 'faculty', 'assistant professor'],
+  },
+  {
+    doc_id: 'doc_lab_robotics',
+    category: 'Academics & Curriculum',
+    url: 'https://www.iiitm.ac.in/departments/computer-science-engineering/labs',
+    title: 'Robotics Lab - Department of Computer Science & Engineering',
+    text: 'Robotics Lab is located at Venue: Room No. 213-B, Block V, headed by Faculty In-Charge Dr. W. Wilfred Godfrey. The robotics lab exposes students to autonomous systems, robot kinematics, sensors, microcontrollers, and computer vision integration.',
+    keywords: ['robotics', 'robotics lab', 'godfrey', 'block v', 'lab', 'computer science lab', 'cse lab'],
+  },
+  {
+    doc_id: 'doc_lab_cse_summary',
+    category: 'Academics & Curriculum',
+    url: 'https://www.iiitm.ac.in/departments/computer-science-engineering/labs',
+    title: 'Computer Science & Engineering Department Laboratories',
+    text: 'Laboratories in the Department of Computer Science & Engineering (CSE) include: Computational Intelligence and Data Mining Lab (Room 103, Block V, Prof. Pramod Kumar Singh), Multimedia and Information Security Lab (Room 002-A, Block V, Dr. Debanjan Sadhya), Machine Learning and Software Development Lab (Room 002-B, Block V, Dr. Santosh Singh Rathore), Generic Computing Lab (Room 005, Block IV, Dr. Saumya Bhadauria), Robotics Lab (Room 213-B, Block V, Dr. W. Wilfred Godfrey), Machine Vision Lab (Room 114, Block V, Prof. Karm Veer Arya), and Secured Computing Lab (Room 003, Block V, Prof. Shashikala Tapaswi).',
+    keywords: ['computer science labs', 'cse labs', 'department labs', 'laboratories', 'data mining', 'machine learning lab', 'security lab', 'vision lab'],
+  },
 
   // Admissions & Careers
   {

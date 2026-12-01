@@ -369,21 +369,19 @@ function synthesizeGroundedAnswer(
  */
 export async function sendChatQuery(request: ChatRequest): Promise<ChatResponse> {
   const baseUrl = getBackendBaseUrl();
-  // If external FastAPI backend is configured, try calling it
-  if (baseUrl) {
-    try {
-      const response = await fetch(`${baseUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(request),
-        signal: AbortSignal.timeout(6000),
-      });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch {
-      // Backend offline or failed, seamlessly fall back to client-side engine
+  try {
+    const endpoint = baseUrl ? `${baseUrl}/api/chat` : '/api/chat';
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(request),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (response.ok) {
+      return await response.json();
     }
+  } catch {
+    // Backend offline or failed, seamlessly fall back to client-side engine
   }
 
   // Standalone in-browser deterministic execution
@@ -415,17 +413,16 @@ export async function sendChatQuery(request: ChatRequest): Promise<ChatResponse>
  */
 export async function fetchWalkingRoute(originId: string, destinationId: string): Promise<NavigationResponse> {
   const baseUrl = getBackendBaseUrl();
-  if (baseUrl) {
-    try {
-      const response = await fetch(`${baseUrl}/api/navigate?from=${originId}&to=${destinationId}`, {
-        signal: AbortSignal.timeout(4000),
-      });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch {
-      // Backend offline, fallback to client-side Dijkstra
+  try {
+    const endpoint = baseUrl ? `${baseUrl}/api/navigate?from=${originId}&to=${destinationId}` : `/api/navigate?from=${originId}&to=${destinationId}`;
+    const response = await fetch(endpoint, {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (response.ok) {
+      return await response.json();
     }
+  } catch {
+    // Backend offline, fallback to client-side Dijkstra
   }
 
   return computeShortestPath(originId, destinationId);
@@ -436,17 +433,17 @@ export async function fetchWalkingRoute(originId: string, destinationId: string)
  */
 export async function fetchLandmarks(): Promise<LandmarkNode[]> {
   const baseUrl = getBackendBaseUrl();
-  if (baseUrl) {
-    try {
-      const response = await fetch(`${baseUrl}/api/landmarks`, {
-        signal: AbortSignal.timeout(4000),
-      });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch {
-      // fallback
+  try {
+    const endpoint = baseUrl ? `${baseUrl}/api/landmarks` : '/api/landmarks';
+    const response = await fetch(endpoint, {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (response.ok) {
+      return await response.json();
     }
+  } catch {
+    // Backend offline, fallback
   }
+
   return CAMPUS_LANDMARKS;
 }
